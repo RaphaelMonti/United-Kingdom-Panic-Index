@@ -1,0 +1,41 @@
+{
+  "ukpi": 2.48,
+  "reference_month": "2026-10",
+  "generated_at": "2026-11-29 16:44",
+  "component_scores": {
+    "cpi": -0.537,
+    "public_debt": 2.238,
+    "bank_rate": -0.001,
+    "ftse_volatility": -0.124,
+    "gbp_fx_volatility": -0.841,
+    "unemployment": 0.641,
+    "purchasing_power": 0.286,
+    "gdp_growth": -0.572,
+    "job_security": 0.957,
+    "composite_sentiment": -0.255
+  },
+  "weights_used": {
+    "cpi": 0.0769,
+    "public_debt": 0.0769,
+    "bank_rate": 0.0769,
+    "ftse_volatility": 0.0769,
+    "gbp_fx_volatility": 0.0769,
+    "unemployment": 0.0865,
+    "purchasing_power": 0.0769,
+    "gdp_growth": 0.0769,
+    "job_security": 0.0865,
+    "composite_sentiment": 0.2885
+  },
+  "components_used": {
+    "job_security": [
+      "redundancy",
+      "vacancy_ratio"
+    ],
+    "composite_sentiment": [
+      "business_barometer",
+      "cci",
+      "epu"
+    ]
+  },
+  "excluded": {}
+}

@@ -1,192 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The UK Panic Index combines economic, financial and confidence indicators to assess UK economic stress relative to historical conditions.">
 <title>UK Panic Index</title>
 <style>
-:root {
-  --ink:#000000;
-  --muted:#000000;
-  --line:#dce1e5;
-  --blue:#477db8;
-  --red:#bd4a45;
-  --green:#27816b;
-  --light:#f5f6f7;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font:14px/1.55 Arial,Helvetica,sans-serif;
-  color:var(--ink);
-  background:#fff;
-}
-header { background:#303438; color:#fff; }
-.top {
-  max-width:1120px;
-  margin:auto;
-  padding:14px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.brand { font-weight:bold; letter-spacing:.4px; }
-nav { display:flex; gap:20px; flex-wrap:wrap; }
-a { color:inherit; text-decoration:none; }
-a:hover { text-decoration:underline; }
-nav a { color:#e0e3e6; }
-.banner { background:var(--blue); color:#fff; padding:13px 22px; }
-.banner div { max-width:1120px; margin:auto; font-size:20px; font-weight:bold; }
-main { max-width:1120px; margin:auto; padding:28px 22px 44px; }
-h1 { font-size:26px; line-height:1.25; margin:0 0 6px; }
-h2 { font-size:18px; margin:28px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
-h3 { font-size:14px; margin:20px 0 6px; }
-p { margin:7px 0 12px; }
-.subtitle,.muted { color:var(--muted); }
-.subtitle { margin-bottom:22px; }
-.muted { font-size:12px; }
-.summary {
-  display:grid;
-  grid-template-columns:260px 1fr;
-  border:1px solid var(--line);
-  margin:22px 0 28px;
-}
-.summary > div { padding:19px 21px; }
-.summary > div + div { border-left:1px solid var(--line); }
-.label { font-size:11px; color:var(--muted); font-weight:bold; letter-spacing:.7px; text-transform:uppercase; }
-.score { font-size:40px; font-weight:bold; margin:5px 0; line-height:1.2; }
-.positive { color:var(--red); }
-.negative { color:var(--green); }
-.neutral { color:var(--ink); }
-.columns { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr); gap:30px; align-items:start; }
-table { width:100%; border-collapse:collapse; font-size:13px; }
-th { text-align:left; color:#000000; background:var(--light); font-size:12px; font-weight:normal; }
-th,td { padding:10px 8px; border-bottom:1px solid #e8ebee; }
-tr:hover td { background:#fafbfc; }
-.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.bar-track { height:10px; background:#f0f2f4; position:relative; min-width:60px; }
-.bar-track:after { content:""; position:absolute; left:50%; top:-3px; height:16px; border-left:1px solid #8d969f; }
-.bar { position:absolute; top:0; height:10px; }
-.bar.red { background:var(--red); }
-.bar.green { background:var(--green); }
-.formula { background:var(--light); padding:11px 13px; margin:10px 0 13px; overflow-wrap:anywhere; }
-ul { padding-left:20px; }
-li { margin:5px 0; }
-.note { border-top:1px solid var(--line); margin-top:28px; padding-top:14px; color:var(--muted); font-size:12px; }
-footer { border-top:1px solid var(--line); padding:18px 22px; color:var(--muted); font-size:12px; }
-.footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:15px; }
-footer a { color:var(--blue); }
-@media(max-width:760px) {
-  .top { flex-direction:column; align-items:flex-start; }
-  main { padding:22px 13px 35px; }
-  .summary,.columns { grid-template-columns:1fr; }
-  .summary > div + div { border-left:0; border-top:1px solid var(--line); }
-  .columns { gap:5px; }
-  th,td { padding:8px 5px; }
-  .bar-track { min-width:35px; }
-  .footer-inner { flex-direction:column; }
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.55 Arial,Helvetica,sans-serif;color:#292e33;background:#fff}
+header{background:#303438;color:white}
+.top{max-width:1120px;margin:auto;padding:13px 22px;display:flex;justify-content:space-between;gap:20px}
+.brand{font-weight:bold;letter-spacing:.3px}
+nav{display:flex;gap:20px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+nav a{color:#ddd}
+.title{background:#477db8;color:white;padding:12px 22px;font-size:20px;font-weight:bold}
+.title div{max-width:1120px;margin:auto}
+main{max-width:1120px;margin:auto;padding:25px 22px 42px}
+h1{font-size:25px;margin:0 0 5px}
+h2{font-size:17px;margin:28px 0 12px;padding-bottom:7px;border-bottom:1px solid #dce1e5}
+h3{font-size:14px;margin:18px 0 5px}
+p{margin:6px 0 12px}
+.subtitle,.muted{color:#68727d}
+.subtitle{margin-bottom:22px}
+.muted{font-size:12px}
+.summary{display:grid;grid-template-columns:250px 1fr;border:1px solid #dce1e5;margin-bottom:25px}
+.summary>div{padding:18px 20px}
+.summary>div+div{border-left:1px solid #dce1e5}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#68727d;font-weight:bold}
+.score{font-size:39px;font-weight:bold;line-height:1.2;margin:5px 0}
+.stress{color:#bd4a45}.calm{color:#27816b}.neutral{color:#292e33}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:28px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f5f6f7;color:#5d6670;font-size:12px;font-weight:normal;text-align:left}
+th,td{padding:9px 8px;border-bottom:1px solid #e8ebee}
+tr:hover td{background:#fafbfc}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:10px;background:#f0f2f4;position:relative;min-width:65px}
+.track:after{content:"";position:absolute;left:50%;top:-3px;height:16px;border-left:1px solid #8d969f}
+.bar{position:absolute;top:0;height:10px}
+.positive{background:#bd4a45}.negative{background:#27816b}
+.formula{background:#f5f6f7;padding:10px 12px;margin:8px 0 12px;overflow-wrap:anywhere}
+ul{padding-left:20px;color:#414951}
+li{margin:4px 0}
+.note{margin-top:22px;padding-top:13px;border-top:1px solid #dce1e5;color:#68727d;font-size:12px}
+footer{border-top:1px solid #dce1e5;padding:16px 22px;color:#68727d;font-size:12px}
+.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:15px}
+footer a{color:#477db8}
+@media(max-width:760px){
+.top{flex-direction:column}
+nav{flex-wrap:wrap}
+main{padding:22px 13px 35px}
+.summary,.grid{grid-template-columns:1fr}
+.summary>div+div{border-left:0;border-top:1px solid #dce1e5}
+.grid{gap:5px}
+th,td{padding:8px 5px}
+.track{min-width:40px}
+.footer-inner{flex-direction:column}
 }
 </style>
 </head>
 <body>
-<header>
-  <div class="top">
-    <a class="brand" href="#">UK PANIC INDEX</a> <span style="font-weight:normal; letter-spacing:0;">&nbsp; By <a href="https://www.linkedin.com/in/raphael-monti-17b38932b/" target="_blank" rel="noopener noreferrer">Raphael Monti</a></span>
-    <nav>
-      <a href="https://github.com/RaphaelMonti/United-Kingdom-Panic-Index">Source code ↗</a>
-    </nav>
-  </div>
-</header>
-
-<div class="banner"><div>United Kingdom Economic stress indicator</div></div>
-
+<header><div class="top">
+<a class="brand" href="#">UK PANIC INDEX</a>
+<nav><a href="#readings">Readings</a><a href="#methodology">Methodology</a>
+<a href="https://github.com/RaphaelMonti/United-Kingdom-Panic-Index">Source code ↗</a></nav>
+</div></header>
+<div class="title"><div>United Kingdom — Economic stress indicator</div></div>
 <main>
-  <h1>Economic stress and uncertainty</h1>
-  <p class="subtitle">A composite indicator of UK economic conditions relative to their historical behaviour.</p>
+<h1>Economic stress and uncertainty</h1>
+<p class="subtitle">A composite indicator built from public economic and financial data.</p>
+<div class="summary">
+<div>
+<div class="label">Latest index reading</div>
+<div class="score stress">+2.48</div>
+<div class="muted">Reference month: 2026-10</div>
+<div class="muted">10 components scored</div>
+</div>
+<div>
+<div class="label">Interpretation</div>
+<p>Positive readings indicate that the weighted indicators, after direction adjustment, are above their historical baselines on balance.</p>
+<p class="muted">The UKPI is a research indicator, not a probability, percentage, official statistic or forecast.</p>
+</div>
+</div>
 
-  <div class="summary">
-    <div>
-      <div class="label">Latest model reading</div>
-      <div class="score positive">+0.73</div>
-      <div class="muted">Reference month: September 2026</div>
-      <div class="muted">10 components scored</div>
-    </div>
-    <div>
-      <div class="label">Interpretation</div>
-      <p>A positive reading indicates that the weighted indicators, after direction adjustment, are above their historical baselines on balance.</p>
-      <p class="muted">The UKPI is a research indicator. It is not a percentage, recession probability, official statistic or forecast.</p>
-    </div>
-  </div>
+<div class="grid">
+<section id="readings">
+<h2>Component readings</h2>
+<p class="muted">Zero is the baseline. Bars are visually capped at ±2 standardised units.</p>
+<table><thead><tr><th>Indicator</th><th>Score</th><th class="num">Value</th><th class="num">Weight</th></tr></thead>
+<tbody><tr><td>Public sector net debt</td><td><div class="track"><span class="bar positive" style="left:50%;width:50.00%"></span></div></td><td class="num stress">+2.238</td><td class="num">7.69%</td></tr>
+<tr><td>Job security composite</td><td><div class="track"><span class="bar positive" style="left:50%;width:23.93%"></span></div></td><td class="num stress">+0.957</td><td class="num">8.65%</td></tr>
+<tr><td>Unemployment rate</td><td><div class="track"><span class="bar positive" style="left:50%;width:16.02%"></span></div></td><td class="num stress">+0.641</td><td class="num">8.65%</td></tr>
+<tr><td>Real pay growth</td><td><div class="track"><span class="bar positive" style="left:50%;width:7.15%"></span></div></td><td class="num stress">+0.286</td><td class="num">7.69%</td></tr>
+<tr><td>Bank Rate</td><td><div class="track"><span class="bar negative" style="right:50%;width:0.03%"></span></div></td><td class="num neutral">−0.001</td><td class="num">7.69%</td></tr>
+<tr><td>FTSE volatility (ETF proxy)</td><td><div class="track"><span class="bar negative" style="right:50%;width:3.10%"></span></div></td><td class="num calm">−0.124</td><td class="num">7.69%</td></tr>
+<tr><td>Confidence and uncertainty</td><td><div class="track"><span class="bar negative" style="right:50%;width:6.38%"></span></div></td><td class="num calm">−0.255</td><td class="num">28.85%</td></tr>
+<tr><td>CPI inflation</td><td><div class="track"><span class="bar negative" style="right:50%;width:13.43%"></span></div></td><td class="num calm">−0.537</td><td class="num">7.69%</td></tr>
+<tr><td>GDP growth</td><td><div class="track"><span class="bar negative" style="right:50%;width:14.30%"></span></div></td><td class="num calm">−0.572</td><td class="num">7.69%</td></tr>
+<tr><td>GBP exchange-rate volatility</td><td><div class="track"><span class="bar negative" style="right:50%;width:21.02%"></span></div></td><td class="num calm">−0.841</td><td class="num">7.69%</td></tr></tbody></table>
+</section>
 
-  <div class="columns">
-    <section id="readings">
-      <h2>Component readings</h2>
-      <p class="muted">Scores are direction-adjusted z-scores. Bars are capped visually at ±2.</p>
-      <table>
-        <thead>
-          <tr><th>Indicator</th><th>Relative score</th><th class="num">Value</th><th class="num">Weight</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>CPI inflation</td><td><div class="bar-track"><span class="bar green" style="right:50%;width:14.2%"></span></div></td><td class="num negative">−0.568</td><td class="num">7.69%</td></tr>
-          <tr><td>Public sector net debt</td><td><div class="bar-track"><span class="bar red" style="left:50%;width:10.0%"></span></div></td><td class="num positive">+0.401</td><td class="num">7.69%</td></tr>
-          <tr><td>Bank Rate</td><td><div class="bar-track"><span class="bar red" style="left:50%;width:1.8%"></span></div></td><td class="num positive">+0.073</td><td class="num">7.69%</td></tr>
-          <tr><td>FTSE volatility (ETF proxy)</td><td><div class="bar-track"><span class="bar green" style="right:50%;width:9.0%"></span></div></td><td class="num negative">−0.361</td><td class="num">7.69%</td></tr>
-          <tr><td>GBP exchange-rate volatility</td><td><div class="bar-track"><span class="bar green" style="right:50%;width:19.7%"></span></div></td><td class="num negative">−0.789</td><td class="num">7.69%</td></tr>
-          <tr><td>Unemployment</td><td><div class="bar-track"><span class="bar red" style="left:50%;width:22.1%"></span></div></td><td class="num positive">+0.885</td><td class="num">8.65%</td></tr>
-          <tr><td>Real pay growth</td><td><div class="bar-track"><span class="bar red" style="left:50%;width:9.1%"></span></div></td><td class="num positive">+0.362</td><td class="num">7.69%</td></tr>
-          <tr><td>GDP growth</td><td><div class="bar-track"><span class="bar red" style="left:50%;width:6.0%"></span></div></td><td class="num positive">+0.238</td><td class="num">7.69%</td></tr>
-          <tr><td>Job security composite</td><td><div class="bar-track"><span class="bar red" style="left:50%;width:21.3%"></span></div></td><td class="num positive">+0.851</td><td class="num">8.65%</td></tr>
-          <tr><td>Confidence and uncertainty</td><td><div class="bar-track"><span class="bar green" style="right:50%;width:6.2%"></span></div></td><td class="num negative">−0.248</td><td class="num">7.69%</td></tr>
-        </tbody>
-      </table>
-    </section>
+<section id="methodology">
+<h2>Methodology</h2>
+<h3>1. Indicators</h3>
+<p>The model currently scores 10 components covering prices, output, public debt, monetary conditions, financial volatility, employment, real pay, job security, and confidence or policy uncertainty. Job security and confidence are composites built from multiple source series.</p>
 
-    <section id="methodology">
-      <h2>Methodology</h2>
+<h3>2. Standardisation</h3>
+<p>Each series is compared with its preceding five-year history. The observation being scored is excluded from the baseline. The model uses a z-score:</p>
+<div class="formula">z = (observation − baseline mean) ÷ baseline standard deviation</div>
+<p>A score of +1 means one baseline standard deviation above its historical mean; −1 means one below. A series cannot be scored when its baseline is insufficient or has no variation.</p>
 
-      <h3>1. Historical standardisation</h3>
-      <p>Each indicator is compared with its own preceding five-year historical window. The observation being scored is excluded from the baseline.</p>
-      <div class="formula">z = (observation − historical mean) ÷ population standard deviation</div>
-      <p>A score of +1 means one standard deviation above the historical mean; −1 means one below. Insufficient history or a zero standard deviation can prevent a component from being scored.</p>
+<h3>3. Direction adjustment</h3>
+<p>Signs are adjusted so higher component scores are intended to represent greater stress. Higher unemployment and volatility increase stress, while stronger GDP growth and real pay growth are inverted. These are modelling assumptions; relationships are not always one-directional.</p>
 
-      <h3>2. Direction adjustment</h3>
-      <p>Indicator directions are adjusted so higher component scores are intended to represent greater economic stress. For example, higher unemployment and volatility increase stress, while stronger growth and confidence reduce it.</p>
+<h3>4. Composite components</h3>
+<p><strong>Job security</strong> combines redundancies and the vacancy-to-unemployment ratio, with the latter direction-adjusted. <strong>Confidence and uncertainty</strong> combines consumer confidence, the business barometer and economic policy uncertainty. It can be scored when at least two of its three inputs are available.</p>
 
-      <h3>3. Composite indicators</h3>
-      <p><strong>Job security</strong> combines redundancy and vacancy-related measures. <strong>Confidence and uncertainty</strong> combines consumer confidence, the Lloyds Business Barometer and UK economic policy uncertainty.</p>
+<h3>5. Weights and aggregation</h3>
+<p>Each available component is multiplied by its configured weight. Weights are renormalised across components that can be scored, so effective weights sum to 100%. Missing indicators are not treated as zero, but the mix of the index may change between months.</p>
+<div class="formula">Displayed UKPI = weighted average of component z-scores × 25</div>
+<p>The factor of 25 is a presentation scale, not a percentage or probability. It does not correspond to a specific real-world outcome.</p>
 
-      <h3>4. Weights and aggregation</h3>
-      <p>Component scores are combined using configured weights. When components are unavailable, weights are renormalised across those that can be scored. The effective weights shown in the table sum to 100%.</p>
-      <div class="formula">UKPI = weighted average of component z-scores × 25</div>
-      <p>The factor of 25 scales the result for presentation. The index is not a percentage or probability, and its magnitude does not directly represent the probability of a particular economic outcome.</p>
+<h3>6. Reporting period and data lags</h3>
+<p>The intended live reference month is the last completed calendar month. Some series are published less frequently than monthly or arrive with delays. Their latest available observation may therefore describe an earlier period. The period an observation describes is not necessarily its publication date.</p>
 
-      <h3>5. Reporting periods and data lags</h3>
-      <p>The intended live reference month is the last completed calendar month. Some source series are released quarterly or with delays, so an observation may describe an earlier period. Publication lags can therefore leave the latest reading provisional.</p>
+<h3>7. Interpretation and limitations</h3>
+<p>The score measures conditions relative to each indicator's own recent history. It does not directly measure household hardship, financial losses, recession probability or absolute economic health. Indicator overlap, source revisions, missing data, proxy choices and weights can affect results. Historical comparisons and alternative weighting schemes should be tested before drawing strong conclusions.</p>
 
-      <h3>6. Limitations</h3>
-      <p>The index measures conditions relative to recent historical baselines, not absolute economic health. Results can be affected by data revisions, missing observations, overlapping indicators, and the use of proxy data for some components.</p>
-
-      <h3>Data sources</h3>
-      <ul>
-        <li>Office for National Statistics: inflation, GDP, public debt, labour-market data and earnings.</li>
-        <li>Bank of England: Bank Rate and exchange-rate data.</li>
-        <li>FTSE volatility input: ISF.LON ETF price proxy, not a direct FTSE 100 index series.</li>
-        <li>Federal Reserve Economic Data: UK Economic Policy Uncertainty.</li>
-        <li>GfK and Lloyds Banking Group: consumer confidence and business sentiment.</li>
-      </ul>
-    </section>
-  </div>
-
-  <p class="note">Static snapshot using model values recorded on 29 October 2026. The figures above must be regenerated from the model output whenever the index is updated.</p>
+<h3>Data sources</h3>
+<ul>
+<li>ONS: inflation, GDP, public debt, labour-market data and earnings.</li>
+<li>Bank of England: Bank Rate and exchange-rate data.</li>
+<li>FTSE volatility input: ISF.LON ETF price proxy, not a direct FTSE 100 index series.</li>
+<li>FRED: UK Economic Policy Uncertainty.</li>
+<li>GfK and Lloyds Banking Group: consumer confidence and business barometer data.</li>
+</ul>
+</section>
+</div>
+<p class="note">Generated from model output at 2026-11-29 16:44. Data may be revised. This page updates when the model output is regenerated and the site is republished.</p>
 </main>
-
-<footer>
-  <div class="footer-inner">
-    <span>UK Panic Index - Independent research project - Made by: Raphael Monti</span>
-    <a href="https://github.com/RaphaelMonti/United-Kingdom-Panic-Index">View source code on GitHub ↗</a>
-  </div>
-</footer>
-</body>
-</html>
+<footer><div class="footer-inner"><span>UK Panic Index · Independent research project</span>
+<a href="https://github.com/RaphaelMonti/United-Kingdom-Panic-Index">Code and data on GitHub ↗</a></div></footer>
+</body></html>
