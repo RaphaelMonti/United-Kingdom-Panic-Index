@@ -1,18 +1,18 @@
 {
-  "ukpi": 2.48,
-  "reference_month": "2026-10",
-  "generated_at": "2026-11-29 16:44",
+  "ukpi": 5.146,
+  "reference_month": "2026-11",
+  "generated_at": "2026-12-02 01:48",
   "component_scores": {
     "cpi": -0.537,
     "public_debt": 2.238,
-    "bank_rate": -0.001,
-    "ftse_volatility": -0.124,
-    "gbp_fx_volatility": -0.841,
+    "bank_rate": 0.164,
+    "ftse_volatility": 0.947,
+    "gbp_fx_volatility": -0.688,
     "unemployment": 0.641,
     "purchasing_power": 0.286,
     "gdp_growth": -0.572,
     "job_security": 0.957,
-    "composite_sentiment": -0.255
+    "composite_sentiment": -0.256
   },
   "weights_used": {
     "cpi": 0.0769,
